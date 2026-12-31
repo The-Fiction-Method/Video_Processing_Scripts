@@ -199,6 +199,65 @@ REM set "%~2=%OUT%"
 set "%~2="%upper%%OUT:~1%""
 exit /B 0
 
+
+::	assumes SRT file names from Video name
+REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "muxSRT\%film%"
+:muxSRT <FOLD> <INPUT> <OUTPUT> <TRACKORDER>
+set fold=%~1
+IF NOT EXIST "%fold%\%~2" exit /b 0
+set inFI=%~n2
+
+set outF=%~n3
+if "%outF%"=="" set outF=EXT Change\%inFI%
+set trackORD=%~4
+if NOT "%trackORD%"== "" set trackORD=--track-order %trackORD%
+
+pushd "%fold%"
+
+mkvmerge -o "%outF%.mkv" ^
+--track-name 0:"Translations" --forced-display-flag 0:yes --language 0:en "%inFI%.en.forced.srt" ^
+--track-name 0:"English" --language 0:en "%inFI%.en.srt" ^
+ "%inFI%.mkv" %trackORDcmd%
+
+exit \b 0
+
+::	takes SRT names and reads name for language and forced flags
+REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+:muxSRTlist <FOLD> <inVID> <inSRT1> <inSRT2>...
+set fold=%~1
+IF NOT EXIST "%fold%\%~2" exit /b 0
+set inFI=%~n2
+set outF=EXT Change\%inFI%
+
+pushd "%fold%"
+
+set TAG=
+:SRTloop
+set SRT=%~3
+set SRT=%SRT:.mkv=%
+REM echo %SRT%
+
+IF "%SRT%"=="" goto SRTloopEND
+set TAG=%TAG% --track-name 0:
+
+if not "%SRT%"=="%SRT:.en.forced=%"	(
+	set TAG=%TAG% --track-name 0:"Translations" --forced-display-flag 0:yes --language 0:en "%SRT%"
+	goto SRTloopEND
+)
+if not "%SRT%"=="%SRT:.en=%" (
+	set TAG=%TAG% --track-name 0:"English" --language 0:en "%SRT%"
+	goto SRTloopEND
+)
+
+:SRTloopEND
+shift
+if NOT "%~3"=="" goto SRTloop
+
+mkvmerge -o "%outF%.mkv" %TAG% "%inFI%.mkv"
+
+exit \b 0
+
+
 :FOLDcheck <OUTfold>
 if NOT EXIST "%~1" mkdir "%~1"
 exit/B 0

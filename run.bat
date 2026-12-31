@@ -4,7 +4,7 @@ set PATH=C:\Program Files\MKVToolNix;%PATH%
 
 ::	dir /b /a-d > list.txt
 ::		writes a list of files in a directory
-set MKVmux=TRUE
+REM set MKVmux=TRUE
 
 goto START
 ::	placing videos at bottom as it may help avoid issues when commenting lines on and off
@@ -199,6 +199,65 @@ REM set "%~2=%OUT%"
 set "%~2="%upper%%OUT:~1%""
 exit /B 0
 
+
+::	assumes SRT file names from Video name
+REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "muxSRT\%film%"
+:muxSRT <FOLD> <INPUT> <OUTPUT> <TRACKORDER>
+set fold=%~1
+IF NOT EXIST "%fold%\%~2" exit /b 0
+set inFI=%~n2
+
+set outF=%~n3
+if "%outF%"=="" set outF=EXT Change\%inFI%
+set trackORD=%~4
+if NOT "%trackORD%"== "" set trackORD=--track-order %trackORD%
+
+pushd "%fold%"
+
+mkvmerge -o "%outF%.mkv" ^
+--track-name 0:"Translations" --forced-display-flag 0:yes --language 0:en "%inFI%.en.forced.srt" ^
+--track-name 0:"English" --language 0:en "%inFI%.en.srt" ^
+ "%inFI%.mkv" %trackORDcmd%
+
+exit \b 0
+
+::	takes SRT names and reads name for language and forced flags
+REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+:muxSRTlist <FOLD> <inVID> <inSRT1> <inSRT2>...
+set fold=%~1
+IF NOT EXIST "%fold%\%~2" exit /b 0
+set inFI=%~n2
+set outF=EXT Change\%inFI%
+
+pushd "%fold%"
+
+set TAG=
+:SRTloop
+set SRT=%~3
+set SRT=%SRT:.mkv=%
+REM echo %SRT%
+
+IF "%SRT%"=="" goto SRTloopEND
+set TAG=%TAG% --track-name 0:
+
+if not "%SRT%"=="%SRT:.en.forced=%"	(
+	set TAG=%TAG% --track-name 0:"Translations" --forced-display-flag 0:yes --language 0:en "%SRT%"
+	goto SRTloopEND
+)
+if not "%SRT%"=="%SRT:.en=%" (
+	set TAG=%TAG% --track-name 0:"English" --language 0:en "%SRT%"
+	goto SRTloopEND
+)
+
+:SRTloopEND
+shift
+if NOT "%~3"=="" goto SRTloop
+
+mkvmerge -o "%outF%.mkv" %TAG% "%inFI%.mkv"
+
+exit \b 0
+
+
 :FOLDcheck <OUTfold>
 if NOT EXIST "%~1" mkdir "%~1"
 exit/B 0
@@ -226,13 +285,17 @@ REM call :nameAUDcall "%fold%\Re-encode\%film%" "" ""
 REM call :nameSUBcall "%fold%\Re-encode\%film%" "" ""
 ::	when using %fold%, remember it is only good once, as then it changes
 
-goto ASD
+goto Blandings
 
 
-:ASD
-call :PROCcall "M:\MakeMKV\ASD" "ASD.mkv" "Re-encode - SVT-AV1-HDR + Opus.bat"
+:Blandings
+call :PROCcall "M:\MakeMKV\Mr. Blandings Builds his Dream House [1948]" "Mr. Blandings Builds his Dream House [1948].mkv" "Re-encode - SVT-AV1-HDR + Opus.bat"
 set dir=%fold%\extras
-call :PROCcall "%dir%" "DSA.mkv" "..\Re-encode - SVT-AV1-HDR + Opus - extras.bat"
+call :PROCcall "%dir%" "Lux Radio Theater.mkv" "..\Re-encode - SVT-AV1-HDR + Opus - scale.bat"
+call :PROCcall "%dir%" "Screen Director's Playhouse.mkv" "..\Re-encode - SVT-AV1-HDR + Opus - scale.bat"
+call :PROCcall "%dir%" "The House of Tomorrow.mkv" "..\Re-encode - SVT-AV1-HDR + Opus - extras.bat"
+call :PROCcall "%dir%" "Theatrical Trailer.mkv" "..\Re-encode - SVT-AV1-HDR + Opus - scale.bat"
+
 
 ::pause
 exit
