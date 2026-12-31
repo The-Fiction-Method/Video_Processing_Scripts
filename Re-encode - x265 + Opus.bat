@@ -22,7 +22,7 @@ REM set FILT=%FILT%,decimate
 ::	in theory will convert back to 24 FPS, but it can introduce jerkiness, depending on source
 REM set FILT=%FILT%,detelecine
 ::	undoes the 3:2 pulldown to make 24 FPS from 30 FPS on many DVDs, but not as good as decimate
-REM set FILT=%FILT%, libplacebo=w=-1:h='min(ih,1080)':color_primaries=bt709:color_trc=bt709:colorspace=bt709:tonemapping=bt.2446a:downscaler=lanczos:format=yuv420p10le
+REM set FILT=%FILT%, libplacebo=w=-4:h='min(ih,1080)':color_primaries=bt709:color_trc=bt709:colorspace=bt709:tonemapping=bt.2446a:downscaler=lanczos:format=yuv420p10le
 ::	for converting HDR to SDR and downscale to 1080p, but never up. From https://gist.github.com/goyuix/033d35846b05733d77f568b754e7c3ea
 REM set FILT=%FILT%[proc],[proc][0:s:0]overlay
 ::	burns in Blu-ray subtitles
@@ -168,9 +168,11 @@ ffmpeg -hide_banner -init_hw_device vulkan -i "%~1" -vf "%FILT%" %FILTa% -c:s co
 ::	necessary to indicate audio channels or libopus fails with multi-channel
 exit /B 0
 
-:X265scale <input> <scale> <rate> <crf> <preset>
+:X265scale <input> <scale> <rate> <crf> <preset> <flag>
 set scale=%~2
 if NOT "%scale%"=="" set FILT=%FILT%,scale=-4:'min(ih,%scale%)'
+set flag=%~5
+if NOT "%flag%"=="" set FILT=%FILT%:flags=%flag%
 set rate=%~3
 set crf=%~4
 set preset=%~5
@@ -225,9 +227,11 @@ ffmpeg -hide_banner -init_hw_device vulkan -i "%~1" -filter_complex "%FILT%" -c:
 REM del "%~n1.log.cutree"	&	del "%~n1.log"
 exit /B 0
 
-:X265passscale <input> <scale> <rate> <crf> <preset>
+:X265passscale <input> <scale> <rate> <crf> <preset> <flag>
 set scale=%~2
 if NOT "%scale%"=="" set FILT=%FILT%,scale=-4:'min(ih,%scale%)'
+set flag=%~5
+if NOT "%flag%"=="" set FILT=%FILT%:flags=%flag%
 set rate=%~3
 set crf=%~4
 set preset=%~5

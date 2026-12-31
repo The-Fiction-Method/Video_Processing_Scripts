@@ -51,7 +51,7 @@ set cHVS=1
 set NAF=1
 ::	controls noise detection and can impact fidelity with tune 0 default now 0 for off, with 1 being on and 2 being default behavior, 3 to impact CDEF only, 4 for restoration only which should help preserve lines
 REM set QMpsnr=0
-::	applies quantization matrices when computing RD, should improve image quality, especially for stills 0 off, 1 on
+::	applies quantization matrices when computing RD, should improve image quality, especially for stills 0 off, 1 on (default for tune 3)
 REM set QPscale=0
 ::	increases consistency but lowers average quality. 0-3 with 3 being the strongest. 3 can be better for high CRF values
 REM set CDEFscl=15
@@ -253,21 +253,28 @@ call :AV1svt "%~1" %crf% %preset%
 exit /B 0
 
 :AV1svtVBRscale <input> <scale> <crf> <preset>
+set oFILT=%FILT%
 set scale=%~2
 if NOT "%scale%"=="" set FILT=%FILT%,scale=-4:'min(ih,%scale%)'
 set crf=%~3
 if "%crf%"=="" set crf=34
 set preset=%~4
 if "%preset%"=="" set preset=4
+SET oCONFIG=%CONFIG%
 SET CONFIG= %scale%
 
 call :AV1svt "%~1" %crf% %preset%
 
+set FILT=%oFILT%
+SET CONFIG=%oCONFIG%
+
 exit /B 0
 
 :AV1svtMBRscale <input> <scale> <crf> <preset> <rate> <rateOVER>
+set oFILT=%FILT%
 set scale=%~2
 if NOT "%scale%"=="" set FILT=%FILT%,scale=-4:'min(ih,%scale%)'
+SET oCONFIG=%CONFIG%
 SET CONFIG= %scale%
 
 set crf=%~3
@@ -281,6 +288,9 @@ if NOT "%~6"=="" set rateOVER=%~6
 ::	MBR overshot limit, default is 50%
 
 call :AV1svt "%~1" %crf% %preset%
+
+set FILT=%oFILT%
+SET CONFIG=%oCONFIG%
 
 exit /B 0
 

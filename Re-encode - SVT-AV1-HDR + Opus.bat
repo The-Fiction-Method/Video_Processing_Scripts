@@ -254,9 +254,11 @@ call :AV1svt "%~1" %crf% %preset%
 
 exit /B 0
 
-:AV1svtVBRscale <input> <scale> <crf> <preset>
+:AV1svtVBRscale <input> <scale> <crf> <preset> <flag>
 set scale=%~2
 if NOT "%scale%"=="" set FILT=%FILT%,scale=-4:'min(ih,%scale%)'
+set flag=%~5
+if NOT "%flag%"=="" set FILT=%FILT%:flags=%flag%
 set crf=%~3
 if "%crf%"=="" set crf=34
 set preset=%~4
@@ -266,10 +268,13 @@ call :AV1svt "%~1" %crf% %preset% %rate%
 
 exit /B 0
 
-:AV1svtMBRscale <input> <scale> <crf> <preset> <rate> <rateOVER>
+:AV1svtMBRscale <input> <scale> <crf> <preset> <rate> <rateOVER> <flag>
 set scale=%~2
 if NOT "%scale%"=="" set FILT=%FILT%,scale=-4:'min(ih,%scale%)'
+set flag=%~5
+if NOT "%flag%"=="" set FILT=%FILT%:flags=%flag%
 SET CONFIG= %scale%
+if NOT "%flag%"=="" set SET CONFIG= %scale% %flag%
 
 set crf=%~3
 if "%crf%"=="" set crf=34
