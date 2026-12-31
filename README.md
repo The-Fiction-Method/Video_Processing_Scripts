@@ -19,4 +19,4 @@ Software used:
 	- https://mkvtoolnix.download/
 - Subtitle Edit
 	- https://www.nikse.dk/subtitleedit
-	- https://github.com/SubtitleEdit/subtitleedit/releases?page=2#release-4.0.16
+	- https://github.com/SubtitleEdit/subtitleedit/releases/tag/4.0.16 (specific version shown in video)
