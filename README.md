@@ -2,7 +2,7 @@
 
 Over the years I have designed, developed, and refined my process for taking the media off of my DVDs and Blu-rays so I can host the content on my private media server.
 As I have encountered and solved various difficulties, it seems appropriate to both share the scripts and explain them.
-The explanation of them and my process can be found in a YouTube playlist here: [My Video Processing Process](https://www.youtube.com/playlist?list=PLTEuX1zSLveY).
+The explanation of them and my process can be found in these playlists: [My Video Processing Process (YouTube)](https://www.youtube.com/playlist?list=PLTEuX1zSLveY). Rumble playlist here: [My Video Processing Process (Rumble)](https://rumble.com/playlists/Yq4SpW2wySg?e9s=src_v1_upp_pl)
 
 Software used:
 - MakeMKV
