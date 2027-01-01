@@ -201,7 +201,7 @@ exit /B 0
 
 
 ::	assumes SRT file names from Video name
-REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "muxSRT\%film%"
+REM call :muxSRTlist "%dirS%\Re-encode\" "%film%" "muxSRT\%film%"
 :muxSRT <FOLD> <INPUT> <OUTPUT> <TRACKORDER>
 set fold=%~1
 IF NOT EXIST "%fold%\%~2" exit /b 0
@@ -222,7 +222,7 @@ mkvmerge -o "%outF%.mkv" ^
 exit \b 0
 
 ::	takes SRT names and reads name for language and forced flags
-REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+REM call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 :muxSRTlist <FOLD> <inVID> <inSRT1> <inSRT2>...
 set fold=%~1
 IF NOT EXIST "%fold%\%~2" exit /b 0
@@ -248,6 +248,8 @@ if not "%SRT%"=="%SRT:.en=%" (
 	set TAG=%TAG% --track-name 0:"English" --language 0:en "%SRT%"
 	goto SRTloopEND
 )
+
+set TAG=%TAG% "%SRT%"
 
 :SRTloopEND
 shift
