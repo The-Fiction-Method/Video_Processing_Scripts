@@ -201,7 +201,7 @@ exit /B 0
 
 
 ::	assumes SRT file names from Video name
-REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "muxSRT\%film%"
+REM call :muxSRTlist "%dirS%\Re-encode\" "%film%" "muxSRT\%film%"
 :muxSRT <FOLD> <INPUT> <OUTPUT> <TRACKORDER>
 set fold=%~1
 IF NOT EXIST "%fold%\%~2" exit /b 0
@@ -222,7 +222,7 @@ mkvmerge -o "%outF%.mkv" ^
 exit \b 0
 
 ::	takes SRT names and reads name for language and forced flags
-REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+REM call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 :muxSRTlist <FOLD> <inVID> <inSRT1> <inSRT2>...
 set fold=%~1
 IF NOT EXIST "%fold%\%~2" exit /b 0
@@ -248,6 +248,8 @@ if not "%SRT%"=="%SRT:.en=%" (
 	set TAG=%TAG% --track-name 0:"English" --language 0:en "%SRT%"
 	goto SRTloopEND
 )
+
+set TAG=%TAG% "%SRT%"
 
 :SRTloopEND
 shift
@@ -297,64 +299,64 @@ set serieS=Frieren - S01
 REM call :PROCcall "%dirS%" "%serieS%E00.mkv" "..\%script%"
 REM call :TITLcall "%dirS%\Re-encode\%film%" ""
 REM call :nameAUDcall "%dirS%\Re-encode\%film%" "" "Commentary"
-REM call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+REM call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 REM call :nameSUBcall "%fold%\Re-encode\%film%" "" ""
 call :PROCcall "%dirS%" "%serieS%E01.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E02.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E03.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E04.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E05.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E06.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E07.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E08.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E09.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E10.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E11.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E12.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E13.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E14.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E15.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E16.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E17.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E18.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E19.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E20.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E21.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E22.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E23.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E24.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E25.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E26.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E27.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 call :PROCcall "%dirS%" "%serieS%E28.mkv" "..\%script%"
-call :muxSRTlist ""%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
+call :muxSRTlist "%dirS%\Re-encode\" "%film%" "%film%.en.forced.srt" "%film%.en.srt"
 
 
 :extras
